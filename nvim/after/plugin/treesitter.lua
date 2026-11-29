@@ -87,3 +87,22 @@ end)
 vim.keymap.set('n', '<leader>O', function()
   require('nvim-treesitter-textobjects.swap').swap_previous '@parameter.inner'
 end)
+
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'TSUpdate',
+  callback = function()
+    require('nvim-treesitter.parsers').prolog = {
+      install_info = {
+        url = 'https://codeberg.org/foxy/tree-sitter-prolog',
+        files = { 'src/parser.c' },
+        branch = 'main',
+      },
+    }
+  end,
+})
+
+vim.filetype.add {
+  extension = {
+    pl = 'prolog',
+  },
+}
